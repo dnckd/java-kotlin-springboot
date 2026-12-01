@@ -1,0 +1,31 @@
+// VS Code Dev Containers 설정 파일
+// VS Code가 이 파일을 읽어 Docker 컨테이너를 띄우고, 편집·실행·테스트를 전부 그 안에서 합니다.
+// 형식 설명: https://containers.dev/implementors/json_reference/
+{
+  "name": "java-kotlin-springboot",
+
+  // JDK 21이 들어 있는 Microsoft의 기성 개발용 이미지 (Dockerfile 없이 바로 씀)
+  "image": "mcr.microsoft.com/devcontainers/java:21",
+
+  "customizations": {
+    "vscode": {
+      // VS Code 설정
+      "settings": {
+        // 이 이미지의 기본 설정에는 Java 위치가 컨테이너에 없는 폴더(/usr/local/sdkman/...)로 적혀 있어서,
+        // Gradle이 실제 Java 위치를 쓰도록 바로잡음
+        "java.import.gradle.java.home": "/usr/lib/jvm/msopenjdk-current"
+      },
+
+      // 컨테이너 안에 자동으로 설치할 VS Code 확장
+      "extensions": [
+        "vscjava.vscode-java-pack" // Java 확장 묶음 (Microsoft): 자동완성, 오류 표시, 테스트 실행, 디버깅
+      ]
+    }
+  },
+
+  // 컨테이너 안에서 켠 앱(8080번 포트)을 PC 브라우저에서 http://localhost:8080 으로 열 수 있게 연결
+  "forwardPorts": [8080],
+
+  // 컨테이너를 처음 만든 뒤 한 번만 실행: Gradle을 미리 내려받고 버전을 출력
+  "postCreateCommand": "./gradlew --version"
+}
