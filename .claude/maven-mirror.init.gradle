@@ -1,0 +1,27 @@
+// 루틴(클라우드 예약 작업) 전용 Gradle 설정 파일 (init script)
+//
+// 클라우드에서는 여러 사용자가 같은 인터넷 주소를 나눠 쓰기 때문에
+// Maven Central이 '요청 과다(429)'로 라이브러리 다운로드를 막는 일이 있다.
+// 그래서 Google이 운영하는 Maven Central 미러(같은 파일을 복사해 둔 서버)에서 먼저 받게 한다.
+//
+// 실행할 때 --init-script로 넘겨야만 적용된다. 평소 개발(./gradlew test)에는 영향이 없다.
+//   ./gradlew test --console=plain --init-script .claude/maven-mirror.init.gradle
+
+def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+// 플러그인(settings.gradle과 build.gradle의 plugins 블록)을 받을 때:
+// 미러를 먼저 보고, 미러에 없는 플러그인은 Gradle 플러그인 포털에서 받는다.
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        maven { url = mirrorUrl }
+        gradlePluginPortal()
+    }
+}
+
+// 각 앱(java/, kotlin/)의 라이브러리를 받을 때:
+// build.gradle의 mavenCentral()보다 미러를 먼저 본다.
+allprojects {
+    repositories {
+        maven { url = mirrorUrl }
+    }
+}

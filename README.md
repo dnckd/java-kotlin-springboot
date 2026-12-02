@@ -44,6 +44,7 @@ Java를 주 언어로 쓰고, 핵심 주문 흐름은 **Kotlin**으로도 다시
 ## 폴더 구조
 ```
 java-kotlin-springboot/
+├─ .claude/         루틴 전용 설정 (클라우드에서 라이브러리를 받는 Gradle 설정)
 ├─ .devcontainer/   개발 환경 설정 (VS Code Dev Container)
 ├─ docs/            로드맵, 회차별 과제와 리뷰, 정리 노트
 ├─ java/            Java + Spring Boot 앱 (포트 8080)
