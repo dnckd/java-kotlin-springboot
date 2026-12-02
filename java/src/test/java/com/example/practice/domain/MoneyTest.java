@@ -108,4 +108,10 @@ class MoneyTest {
 	}
 
 	// 직접 만든 테스트는 이 아래에 추가한다.
+	@Test 
+	void vat는_별도() {
+		Money price = new Money(10000);
+
+		assertEquals(11000L, price.vat());
+	}
 }
