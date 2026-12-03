@@ -108,10 +108,20 @@ class MoneyTest {
 	}
 
 	// 직접 만든 테스트는 이 아래에 추가한다.
+
 	@Test 
-	void vat는_별도() {
+	void vat는_별도입니다_고객님() {
 		Money price = new Money(10000);
 
-		assertEquals(11000L, price.vat());
+		assertEquals(11000L, price.excludeVat().amount());
+	}
+
+	@Test
+	void 할인율이_30퍼센트면_700원은_490원이_된다() {
+		Money price = new Money(700);
+
+		Money discounted = price.discountByPercent(30);
+
+		assertEquals(490L, discounted.amount());
 	}
 }
