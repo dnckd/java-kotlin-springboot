@@ -1,6 +1,7 @@
 package com.example.practice.domain;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -8,12 +9,12 @@ public class Money {
     private final long amount;
 
     // construct
-    public Money(long other) {
-        if (other < 0) {
+    public Money(long amount) {
+        if (amount < 0) {
             throw new IllegalArgumentException("금액은 음수일 수 없습니다.");
         }
 
-        this.amount = other;
+        this.amount = amount;
     }
 
     public long amount() {
@@ -43,8 +44,9 @@ public class Money {
         BigDecimal bigDecimalPrice = BigDecimal.valueOf(amount);
         BigDecimal vatRate = new BigDecimal("1.1");
         BigDecimal totalPrice = bigDecimalPrice.multiply(vatRate);
+        BigDecimal downPrice = totalPrice.setScale(0, RoundingMode.DOWN);
 
-        return new Money(totalPrice.longValueExact());
+        return new Money(downPrice.longValueExact());
     }
 
     public Money discountByPercent(int discountRate) {
