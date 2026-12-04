@@ -132,7 +132,6 @@ class MoneyTest {
     @Test
     void 할인율이_30퍼센트면_700원은_490원이_된다() {
         Money price = new Money(700);
-
         Money discounted = price.discountByPercent(30);
 
         assertEquals(490L, discounted.amount());
@@ -140,8 +139,31 @@ class MoneyTest {
 
     @Test
     void 할인율은_100퍼센트를_넘을_수_없다() {
-        Money price = new Money(700);
+        Money price = new Money(0);
 
         assertThrows(IllegalArgumentException.class, () -> price.discountByPercent(150));
+    }
+
+    @Test
+    void 금액이_long_범위를_넘게_곱하면_예외가_난다() {
+        Money price = new Money(Long.MAX_VALUE);
+
+        assertThrows(ArithmeticException.class, () -> price.times(3));
+    }
+
+    @Test
+    void long_범위를_넘게_더하면_예외가_난다() {
+        Money maxValue = new Money(Long.MAX_VALUE);
+        Money one = new Money(1);
+
+        assertThrows(ArithmeticException.class, () -> maxValue.plus(one));
+    }
+
+    @Test
+    void long_최댓값을_30퍼센트_할인해도_정확한_금액이_나온다() {
+        Money maxValue = new Money(Long.MAX_VALUE);
+        Money discounted = maxValue.discountByPercent(30);
+
+        assertEquals(6_456_360_425_798_343_064L, discounted.amount());
     }
 }
