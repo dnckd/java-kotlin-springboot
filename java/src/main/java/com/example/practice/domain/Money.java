@@ -22,7 +22,7 @@ public class Money {
     }
 
     public Money plus(Money otherAmount) {
-        return new Money(amount + otherAmount.amount());
+        return new Money(Math.addExact(amount, otherAmount.amount()));
     }
 
     public Money times(int quantity) {
@@ -30,7 +30,7 @@ public class Money {
             throw new IllegalArgumentException("음수를 곱할 수 없습니다.");
         }
 
-        return new Money(amount * quantity);
+        return new Money(Math.multiplyExact(amount, quantity));
     }
 
     @Override
@@ -58,7 +58,10 @@ public class Money {
             throw new IllegalArgumentException("할인율은 100%를 넘을 수 없습니다.");
         }
 
-        Money calculatedPrice = new Money(amount * (100 - discountRate) / 100);
+        BigDecimal bigDecimalAmount = BigDecimal.valueOf(amount);
+        BigDecimal bigDecimalDiscountRate = BigDecimal.valueOf(100 - discountRate, 2);
+
+        Money calculatedPrice = new Money(bigDecimalAmount.multiply(bigDecimalDiscountRate).setScale(0, RoundingMode.DOWN).longValueExact());
         return calculatedPrice;
     }
 }
